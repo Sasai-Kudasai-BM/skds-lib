@@ -3,7 +3,7 @@ package net.skds.lib2.misc.clazz.classbuilder;
 import java.lang.reflect.Modifier;
 import java.util.List;
 
-public sealed class CBMethod extends CBElement permits CBConstructor {
+public sealed class CBMethod extends CBElement permits CBStaticInit, CBConstructor {
 
 	public final List<CBArgument> arguments;
 	public final CodeBody body;

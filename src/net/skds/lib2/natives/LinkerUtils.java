@@ -118,6 +118,23 @@ public final class LinkerUtils {
 		);
 	}
 
+	public static MethodHandle createHandle(long fp, FunctionDescriptor fd) {
+		if (fp == 0) return null;
+		return LINKER.downcallHandle(
+				MemorySegment.ofAddress(fp),
+				fd
+		);
+	}
+
+	public static MethodHandle createHandleCritical(long fp, boolean allowHeapAccess, FunctionDescriptor fd) {
+		if (fp == 0) return null;
+		return LINKER.downcallHandle(
+				MemorySegment.ofAddress(fp),
+				fd,
+				Linker.Option.critical(allowHeapAccess)
+		);
+	}
+
 	public static MethodHandle createHandle(SymbolLookup library, String name, MemoryLayout returnType, MemoryLayout... arguments) {
 		Optional<MemorySegment> op = library.find(name);
 		if (op.isEmpty()) {
@@ -139,6 +156,31 @@ public final class LinkerUtils {
 		return LINKER.downcallHandle(
 				op.get(),
 				fd(returnType, arguments),
+				Linker.Option.critical(allowHeapAccess)
+		);
+	}
+
+	public static MethodHandle createHandle(SymbolLookup library, String name, FunctionDescriptor fd) {
+		Optional<MemorySegment> op = library.find(name);
+		if (op.isEmpty()) {
+			log.warn("Can not find method " + name + fd);
+			return null;
+		}
+		return LINKER.downcallHandle(
+				op.get(),
+				fd
+		);
+	}
+
+	public static MethodHandle createHandleCritical(SymbolLookup library, String name, boolean allowHeapAccess, FunctionDescriptor fd) {
+		Optional<MemorySegment> op = library.find(name);
+		if (op.isEmpty()) {
+			log.warn("Can not find method " + name + fd);
+			return null;
+		}
+		return LINKER.downcallHandle(
+				op.get(),
+				fd,
 				Linker.Option.critical(allowHeapAccess)
 		);
 	}

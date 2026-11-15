@@ -5,6 +5,16 @@ import java.util.List;
 
 public record CBType(String name, String pack, List<String> genericPart) implements Comparable<CBType> {
 
+	public static final CBType VOID = new CBType(void.class);
+	public static final CBType BOOLEAN = new CBType(boolean.class);
+	public static final CBType BYTE = new CBType(byte.class);
+	public static final CBType SHORT = new CBType(short.class);
+	public static final CBType CHAR = new CBType(char.class);
+	public static final CBType INT = new CBType(int.class);
+	public static final CBType LONG = new CBType(long.class);
+	public static final CBType FLOAT = new CBType(float.class);
+	public static final CBType DOUBLE = new CBType(double.class);
+
 	public CBType(String name, String pack, int arrayDepth, List<String> genericPart) {
 		this(name + arrayAppending(arrayDepth), pack, genericPart);
 	}
