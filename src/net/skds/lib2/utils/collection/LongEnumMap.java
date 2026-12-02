@@ -13,6 +13,12 @@ public class LongEnumMap<E extends Enum<E>> extends AbstractEnumMap<E> implement
 		this.values = new long[universeSize()];
 	}
 
+	public LongEnumMap(Class<E> clazz, long def) {
+		super(clazz);
+		this.values = new long[universeSize()];
+		Arrays.fill(this.values, def);
+	}
+
 	public LongEnumMap(Class<E> clazz, long[] values) {
 		super(clazz);
 		if (universeSize() != values.length) throw new IllegalArgumentException(

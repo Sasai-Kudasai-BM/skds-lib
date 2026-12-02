@@ -13,6 +13,12 @@ public class IntEnumMap<E extends Enum<E>> extends AbstractEnumMap<E> implements
 		this.values = new int[universeSize()];
 	}
 
+	public IntEnumMap(Class<E> clazz, int def) {
+		super(clazz);
+		this.values = new int[universeSize()];
+		Arrays.fill(this.values, def);
+	}
+
 	public IntEnumMap(Class<E> clazz, int[] values) {
 		super(clazz);
 		if (universeSize() != values.length) throw new IllegalArgumentException(

@@ -13,6 +13,12 @@ public class FloatEnumMap<E extends Enum<E>> extends AbstractEnumMap<E> implemen
 		this.values = new float[universeSize()];
 	}
 
+	public FloatEnumMap(Class<E> clazz, float def) {
+		super(clazz);
+		this.values = new float[universeSize()];
+		Arrays.fill(this.values, def);
+	}
+
 	public FloatEnumMap(Class<E> clazz, float[] values) {
 		super(clazz);
 		if (universeSize() != values.length) throw new IllegalArgumentException(
