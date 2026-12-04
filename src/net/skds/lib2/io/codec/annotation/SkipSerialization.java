@@ -47,4 +47,11 @@ public @interface SkipSerialization {
 		}
 	}
 
+	final class NullPredicate implements Predicate<Object> {
+		@Override
+		public boolean test(Object t) {
+			return t == null;
+		}
+	}
+
 }
